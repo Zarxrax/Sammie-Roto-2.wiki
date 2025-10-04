@@ -3,6 +3,12 @@
 ## Overview
 Sammie-Roto 2 is a free and open source application which allows you to load videos or images, and then use AI models to mask and track objects within the scene. It can currently do segmentation (create binary masks where every pixel is either masked or not masked) using [Segment Anything Model 2](https://github.com/facebookresearch/sam2). It can also do matting (create soft masks with areas of partial transparency) using the [MatAnyone](https://github.com/pq-yang/MatAnyone) model. There are also several options for cleaning up masked areas and edges, and a full-featured export dialog.
 
+## System Requirements
+The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow, but this may be acceptable for you.
+* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM may be necessary to run the matting model at high resolutions.
+* AMD Radeon GPUs can currently only be used on Linux. Windows support for these GPUs will come whenever the Pytorch library can support ROCm for Windows. AMD has been promising this support for years, but it seems like it might actually be coming soon now.
+* Apple Silicone should be able to run it alright.
+
 ## Installation (Windows)
 * Download latest Windows version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
 * Extract the zip archive to a location that is convenient to access.
@@ -19,8 +25,14 @@ Sammie-Roto 2 is a free and open source application which allows you to load vid
 * MacOS users: double-click "run_sammie.command" to launch the program. 
 * Linux users: bash run_sammie.command or execute the file however you prefer.
 
-##Interface Overview
-
+## Interface Overview
+![sammie2_screenshot](https://github.com/user-attachments/assets/2b5ceb24-bbdb-433f-b66b-35ab061c7817)
+* The file menu at the top of the screen gives you access to load and export videos, as well as access to the settings.
+* Below that is the viewport, where you can see a preview of the video. There are several different views that you can access from the "View" dropdown that is just to the bottom right of the viewport. Also below the viewport you will find a seek bar to access different frames of the video, as well as playback controls. Note the left and right keyframe buttons, which allow you to seek to frames where you have added points.
+* The mouse scroll wheel / middle mouse button can be used to zoom and pan around the viewport.
+* At the bottom, you will find the "Segmentation Point List" which keeps track of all points that you add to the video. Just to the right of that you will find the console, which provides status information.
+* Finally, you will find a sidebar on the right side of the screen with tabs for Segmentation and Matting. The segmentation tab is the primary tab where you can add points to the video to create masks, and track the masks across the video.
+* You can press F1 within the application to launch this help page. Ctrl+F1 will display a list of all the keyboard shortcuts.
 
 ## Basic Usage
 Go to the File menu and select Load Video, then you can load a short video clip. Some sample videos that you can try out are in the "examples" folder. You are expected to trim the clip down to a single scene before loading it into Sammie-Roto. The entire video clip will be converted to a series of images, so attempting to load long videos will take a long time and use up a lot of disk space.
@@ -35,5 +47,29 @@ If you are working with animation, which typically only changes on every 2 or 3 
 
 The run tracking and deduplicate masks buttons will display a green checkmark when they have been run and everything is up to date. If you perform any actions to invalidate the data, the green checkmarks will disappear.
 
-If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to use segmentation to select an object on at least 1 frame to get it started.  If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is also designed to only handle a single object at a time, so if you have multiple objects, it will multiply the processing time.
+If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to use segmentation to select an object on at least 1 frame to get it started.  If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, it will multiply the processing time.
 
+## View options
+
+## Postprocessing options
+
+## Exporting
+
+## Settings and Performance Optimization
+You can access the Settings dialog through File>Settings.
+The first tab in the Settings dialog is the performance settings, and the second tab is where you can change some defaults. The default settings should be self-explanatory, so we will focus on the performance settings.
+
+First, you can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower.
+
+Next, you can set the maximum internal resolution used by the MatAnyone matting model. This basically downscales your video before feeding it into MatAnyone, which can make it run faster and use less VRAM. Here are the approximate VRAM requirements at different resolutions:
+* 480p: 4GB
+* 720p: 6GB
+* 1080: 8GB
+* 1440p: 12GB
+* 2160p: unknown, probably 24GB
+
+There is a checkbox to force the models to run on CPU. You should never check this unless there is some problem preventing Sammie-Roto from functioning with your GPU.
+
+The Video Frame Extraction setting lets you choose if the application should extract video frames to the JPEG or PNG format when loading a video. JPEG is faster but introduces a small reduction in quality (the JPEGs are saved at 95% quality). PNG does not introduce any compression artifacts, but can be a little bit slower. The difference in speed is fairly minor, and probably wouldn't be noticed unless you are directly comparing them.
+
+Finally, the Display Update Frequency lets you specify how often the preview image updates when you are tracking or running matting. The default setting is to display an update every 5 frames, but you can reduce this to have it display every frame if you like. The performance penalty of displaying frames can vary depending on what view you currently have selected, but its usually not too significant unless you are using a greenscreen view or have the antialiasing option enabled for the view.

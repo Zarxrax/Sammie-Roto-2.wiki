@@ -72,6 +72,32 @@ The postprocessing options allow you to tweak the masks created by the segmentat
 * Shrink/Grow: A straightforward setting that simply expands or contracts the mask.
 
 ## Exporting
+### Export Image
+The export image option from the file menu will allow you to export the currently displayed frame as an image. It is a straightforward dialog where you simply select from the various display options and then click the Save As button. When the save as dialog appears, you can choose between PNG and JPEG formats.
+
+### Export Video
+The Export Video dialog offers many features to help you export the type of content you want and to also name your files in the way you want. It can appear complex at first, but it is fairly straightforward once you understand the options.
+
+![sammie-export](https://github.com/user-attachments/assets/ff9acfef-2c20-412a-98b2-a04474ead6f0)
+* First, you can either select an output folder to save your file, or check the box to output to the same folder as your input file.
+* The filename field allows you to type in the filename that you want to save the file as. You can also add a variety of tags which can dynamically insert various types of information into the filename. Selecting a tag from the dropdown list will insert it at the cursor position. Note that you do NOT need to specify a file extension in the filename field, as that will be determined by the codec selection.
+
+    | Tag | Description |
+    | --- | --- |
+    | {input_name} | Inserts the filename of your input video. | 
+    | {output_type} | Inserts the selected output type, such as "Segmentation-Matte" or "Matting-Greenscreen". |
+    | {codec} | Inserts the selected codec. |
+    | {object_id} | Inserts the object id number. |
+    | {object_name} | Inserts the object name. Will default to "object_id" if a name is not specified for the object. |
+    | {datetime} | Inserts a timestamp. |
+
+* Below the filename field, you will see a preview of what the filename will look like.
+* The codec selection lets you choose the file format to export to. Prores and FFV1 are video formats that support all output types. X264 and X265 are widely compatible with most software, but they do not support output types that require an alpha channel. Finally, the EXR option will export an EXR *image sequence*. EXR outputs each object as a different layer in the file.
+* The Output Type lets you select the type of content that you want to export. This is similar to the view selection in the main window, but it additionally adds options for Segmentation-Alpha and Matting-Alpha, which will export your video with an alpha channel.
+* Export Object lets you choose to export only a single object, or all of them combined together.
+* Export Videos for Each Object will export an individual video for each object. For example, if you have 3 objects it will create 3 videos. This setting requires you to either have the {object_id} or {object_name} tag in your filename.
+* The Save Settings button in the bottom left will save your current export settings so they can be reused next time.
+
 
 ## Settings and Performance Optimization
 You can access the Settings dialog through File>Settings.
@@ -92,4 +118,5 @@ The Video Frame Extraction setting lets you choose if the application should ext
 
 Finally, the Display Update Frequency lets you specify how often the preview image updates when you are tracking or running matting. The default setting is to display an update every 5 frames, but you can reduce this to have it display every frame if you like. The performance penalty of displaying frames can vary depending on what view you currently have selected, but its usually not too significant unless you are using a greenscreen view or have the antialiasing option enabled for the view.
 
-## Advanced Features
+## Advanced Features and Information
+Sammie-Roto allows passing a video file as an argument when starting the application.

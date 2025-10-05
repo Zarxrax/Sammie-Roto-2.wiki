@@ -39,7 +39,7 @@ Go to the File menu and select Load Video, then you can load a short video clip.
 
 Once a video is loaded, you should be in the Segmentation-Edit view, and the segmentation tab should be selected in the right panel. You can left-click on the image to add points indicating areas that you want to be masked. You can right-click to indicate areas that should not be included in the mask. It is recommended to use as few points as possible.
 
-If there are multiple objects in the video that you want to select, you can use the object selection to label each object individually. You can also write a name for each object which may be helpful keeping track of the different objects when exporting.
+If there are multiple objects in the video that you want to select, you can use change the object id selection at the top of the segmentation tab to label each object individually. You can also write a name for each object which may be helpful for keeping track of the different objects when exporting.
 
 The "track objects" button in the right panel will propagate your masks across all frames of the video, automatically tracking the objects that you selected. If the tracking goes off-course, you can go back and add masks on other frames of the video to help it stay on track. Note that adding or removing points on the video will delete any tracking data, requiring you to run tracking again.
 
@@ -51,7 +51,25 @@ If you switch to the Matting tab on the right side, you can run the MatAnyone mo
 
 ## View options
 
-## Postprocessing options
+| Image | View Mode | Description |
+| --- | --- | --- |
+| ![sammie-segmentation-edit](https://github.com/user-attachments/assets/8c2bdb58-5898-45b2-9882-989f87b0c705) | Segmentation-Edit | This view is used for adding points to the image for segmentation. It gives additional options to show an outline or color overlay over the selected object. |
+| ![sammie-segmentation-matte](https://github.com/user-attachments/assets/93791e67-fadd-4ead-9a07-f9a572065468) | Segmentation-Matte | This view shows a black and white matte of the selected objects. There is an option to anti-alias the edges to make them smooth. |
+| ![sammie-segmentation-green](https://github.com/user-attachments/assets/f42a3fc1-bf23-4f44-bff0-8ce79a03a25b) | Segmentation-Greenscreen | This view composites your selected objects over a green background. This view also provides the option to anti-alias the edges. |
+| ![sammie-matting-matte](https://github.com/user-attachments/assets/213f26eb-7bae-4989-8f8c-58c9dd939d98) | Matting-Matte | This view displays a black and white matte of the matted objects. This requires having run matting from the matting tab. |
+| ![sammie-matting-green](https://github.com/user-attachments/assets/dec761f4-3f22-418c-a4a4-775290494a79) | Matting-Greenscreen | This view composites the matted objects over a green background. This requires having run matting from the matting tab. |
+
+## Postprocessing Options
+The postprocessing options allow you to tweak the masks created by the segmentation or matting models. You can double-click the label of any postprocessing option to reset it to the default value.
+### Segmentation Postprocessing Options
+* Remove Holes: The segmentation model may sometimes leave small holes in parts of the mask. This setting can fill in those holes. Larger values fill larger holes. 
+* Remove Dots: The segmentation model may also sometimes add small dots outside of the main area of your selected object. This setting will remove those spots. Larger values will remove larger areas.
+* Border Fix: Sometimes the segmentation model will leave a small area unmasked right next to the edge of the frame boundary. This setting will expand the mask towards the edge of the frame. The value indicates how many pixels away from the frame the mask can be before it is affected.
+* Shrink/Grow: A straightforward setting that simply expands or contracts the mask.
+
+### Matting Postprocessing Options
+* Gamma: This controls the brightness of the semi-transparent pixels. It is an exponential value, where values close to zero have a large effect, but values near the maximum only have a small effect.
+* Shrink/Grow: A straightforward setting that simply expands or contracts the mask.
 
 ## Exporting
 
@@ -73,3 +91,5 @@ There is a checkbox to force the models to run on CPU. You should never check th
 The Video Frame Extraction setting lets you choose if the application should extract video frames to the JPEG or PNG format when loading a video. JPEG is faster but introduces a small reduction in quality (the JPEGs are saved at 95% quality). PNG does not introduce any compression artifacts, but can be a little bit slower. The difference in speed is fairly minor, and probably wouldn't be noticed unless you are directly comparing them.
 
 Finally, the Display Update Frequency lets you specify how often the preview image updates when you are tracking or running matting. The default setting is to display an update every 5 frames, but you can reduce this to have it display every frame if you like. The performance penalty of displaying frames can vary depending on what view you currently have selected, but its usually not too significant unless you are using a greenscreen view or have the antialiasing option enabled for the view.
+
+## Advanced Features

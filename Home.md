@@ -49,6 +49,11 @@ The run tracking and deduplicate masks buttons will display a green checkmark wh
 
 If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to use segmentation to select an object on at least 1 frame to get it started.  If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, it will multiply the processing time.
 
+## Saving Projects
+When you exit the application, Sammie-Roto will automatically save your session and reload it the next time you launch the application. If you want to save a project long-term, there are two different options available in the File menu. 
+* Save Points: This just saves a small file which contains a list of the points you have added to frames. Later, if you load the same input video again, you can simply load the points. You have to make sure to keep the original video file around.
+* Save Project: This will save a file which contains all data regarding the current project. This includes image files of every frame and mask, along with settings. The resulting file can be quite large, but it is a simple and complete backup solution. It is NOT guaranteed to always be compatible with future versions of Sammie-Roto (for example, if certain models get changed or removed).
+
 ## View options
 
 | Image | View Mode | Description |
@@ -119,4 +124,7 @@ The Video Frame Extraction setting lets you choose if the application should ext
 Finally, the Display Update Frequency lets you specify how often the preview image updates when you are tracking or running matting. The default setting is to display an update every 5 frames, but you can reduce this to have it display every frame if you like. The performance penalty of displaying frames can vary depending on what view you currently have selected, but its usually not too significant unless you are using a greenscreen view or have the antialiasing option enabled for the view.
 
 ## Advanced Features and Information
-Sammie-Roto allows passing a video file as an argument when starting the application.
+
+### Pass input file through command line
+Sammie-Roto allows passing a video file as an argument when starting the application. On windows, you can call "run_sammie.bat videofile.mp4". On Linux you would use "run_sammie.command videofile.mp4" instead. I don't believe this works on Mac, but I'm not sure.
+

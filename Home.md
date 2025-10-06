@@ -30,7 +30,7 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * The file menu at the top of the screen gives you access to load and export videos, as well as access to the settings.
 * Below that is the viewport, where you can see a preview of the video. There are several different views that you can access from the "View" dropdown that is just to the bottom right of the viewport. Also below the viewport you will find a seek bar to access different frames of the video, as well as playback controls. Note the left and right keyframe buttons, which allow you to seek to frames where you have added points.
 * The mouse scroll wheel / middle mouse button can be used to zoom and pan around the viewport.
-* At the bottom, you will find the "Segmentation Point List" which keeps track of all points that you add to the video. Just to the right of that you will find the console, which provides status information.
+* At the bottom, you will find the "Segmentation Point List" which keeps track of all points that you add to the video. You can select and delete individual points here. Just to the right of that you will find the console, which provides status information.
 * Finally, you will find a sidebar on the right side of the screen with tabs for Segmentation and Matting. The segmentation tab is the primary tab where you can add points to the video to create masks, and track the masks across the video.
 * You can press F1 within the application to launch this help page. Ctrl+F1 will display a list of all the keyboard shortcuts.
 

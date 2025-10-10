@@ -111,8 +111,8 @@ The first tab in the Settings dialog is the performance settings, and the second
 First, you can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower.
 
 Next, you can set the maximum internal resolution used by the MatAnyone matting model. This basically downscales your video before feeding it into MatAnyone, which can make it run faster and use less VRAM. Here are the approximate VRAM requirements at different resolutions:
-* 480p: 4GB
-* 720p: 6GB
+* 480p: 3GB
+* 720p: 4GB
 * 1080: 8GB
 * 1440p: 12GB
 * 2160p: unknown, probably 24GB

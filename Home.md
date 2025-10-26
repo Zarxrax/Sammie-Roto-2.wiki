@@ -1,16 +1,16 @@
 # Sammie-Roto 2 Documentation
 
 ## Overview
-Sammie-Roto 2 is a free and open source application which allows you to load videos or images, and then use AI models to mask and track objects within the scene. It can currently do segmentation (create binary masks where every pixel is either masked or not masked) using [Segment Anything Model 2](https://github.com/facebookresearch/sam2). It can also do matting (create soft masks with areas of partial transparency) using the [MatAnyone](https://github.com/pq-yang/MatAnyone) model. There are also several options for cleaning up masked areas and edges, and a full-featured export dialog.
+Sammie-Roto 2 is a free and open source application which allows you to load videos or images, and then use AI models to mask and track objects within the scene. It can currently do segmentation (create binary masks where every pixel is either masked or not masked) using [Segment Anything Model 2](https://github.com/facebookresearch/sam2). It can also do matting (create soft masks with areas of partial transparency) using the [MatAnyone](https://github.com/pq-yang/MatAnyone) model. Finally, it can do object removal using [MiniMax-Remover](https://github.com/zibojia/MiniMax-Remover). There are also several options for cleaning up masked areas and edges, and a full-featured export dialog.
 
 ## System Requirements
 The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow, but this may be acceptable for you.
-* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM may be necessary to run the matting model at high resolutions.
+* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM may be necessary to run the matting model at high resolutions or to use object removal.
 * AMD Radeon GPUs can currently only be used on Linux. Windows support for these GPUs will come whenever the Pytorch library can support ROCm for Windows. AMD has been promising this support for years, but it seems like it might actually be coming soon now.
 * Apple Silicone should be able to run it alright.
 
 ## Installation (Windows)
-* Download latest Windows version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
+* Download latest version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
 * Extract the zip archive to a location that is convenient to access.
 * Double-click 'install_dependencies.bat' and follow the prompt. Several gigabytes of dependencies and model files will be downloaded.
 * Double-click 'run_sammie.bat' to launch the software.
@@ -18,7 +18,7 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 
 ## Installation (Linux or Mac)
 * Ensure [Python](https://www.python.org/) is installed (version 3.10 or higher)
-* Download latest Linux/Mac version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
+* Download latest version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
 * Extract the zip archive to a location that is convenient to access.
 * Open a terminal and navigate to the Sammie-Roto folder that you just extracted from the zip.
 * Execute the following command: bash install_dependencies.sh then follow the prompt. Several gigabytes of dependencies and model files will be downloaded.
@@ -26,12 +26,13 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * Linux users: bash run_sammie.command or execute the file however you prefer.
 
 ## Interface Overview
-![sammie2_screenshot](https://github.com/user-attachments/assets/2b5ceb24-bbdb-433f-b66b-35ab061c7817)
+![sammie_screenshot](https://github.com/user-attachments/assets/dfd86bec-f128-47e6-b2e4-dfc9b340236a)
+
 * The file menu at the top of the screen gives you access to load and export videos, as well as access to the settings.
 * Below that is the viewport, where you can see a preview of the video. There are several different views that you can access from the "View" dropdown that is just to the bottom right of the viewport. Also below the viewport you will find a seek bar to access different frames of the video, as well as playback controls. Note the left and right keyframe buttons, which allow you to seek to frames where you have added points.
 * The mouse scroll wheel / middle mouse button can be used to zoom and pan around the viewport.
 * At the bottom, you will find the "Segmentation Point List" which keeps track of all points that you add to the video. You can select and delete individual points here. Just to the right of that you will find the console, which provides status information.
-* Finally, you will find a sidebar on the right side of the screen with tabs for Segmentation and Matting. The segmentation tab is the primary tab where you can add points to the video to create masks, and track the masks across the video.
+* Finally, you will find a sidebar on the right side of the screen with tabs for Segmentation, Matting, and Object Removal. The segmentation tab is the primary tab where you can add points to the video to create masks, and track the masks across the video.
 * You can press F1 within the application to launch this help page. Ctrl+F1 will display a list of all the keyboard shortcuts.
 
 ## Basic Usage
@@ -48,6 +49,8 @@ If you are working with animation, which typically only changes on every 2 or 3 
 The run tracking and deduplicate masks buttons will display a green checkmark when they have been run and everything is up to date. If you perform any actions to invalidate the data, the green checkmarks will disappear.
 
 If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to use segmentation to select an object on at least 1 frame to get it started.  If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, it will multiply the processing time.
+
+The ObjectRemoval tab will give you access to two different object removal methods. The primary method is MiniMax-Remover, which is a video diffusion model which will attempt to remove any objects that are inside segmentation masks (which you tracked on the segmentation tab). An alternative method uses some algorithms from the OpenCV library, which may only give acceptable results for small objects against a fairly solid background. Object removal does not currently work on a per-object basis, it will simply attempt to remove all objects.
 
 ## Saving Projects
 When you exit the application, Sammie-Roto will automatically save your session and reload it the next time you launch the application. If you want to save a project long-term, there are two different options available in the File menu. 

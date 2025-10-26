@@ -66,6 +66,8 @@ When you exit the application, Sammie-Roto will automatically save your session 
 | ![sammie-segmentation-green](https://github.com/user-attachments/assets/f42a3fc1-bf23-4f44-bff0-8ce79a03a25b) | Segmentation-Greenscreen | This view composites your selected objects over a green background. This view also provides the option to anti-alias the edges. |
 | ![sammie-matting-matte](https://github.com/user-attachments/assets/213f26eb-7bae-4989-8f8c-58c9dd939d98) | Matting-Matte | This view displays a black and white matte of the matted objects. This requires having run matting from the matting tab. |
 | ![sammie-matting-green](https://github.com/user-attachments/assets/dec761f4-3f22-418c-a4a4-775290494a79) | Matting-Greenscreen | This view composites the matted objects over a green background. This requires having run matting from the matting tab. |
+| ![objectremoval](https://github.com/user-attachments/assets/69f7812d-a42e-4d70-a615-e9350f195591) | ObjectRemoval | After running object removal, this shows the view with the objects removed.
+
 
 ## Postprocessing Options
 The postprocessing options allow you to tweak the masks created by the segmentation or matting models. You can double-click the label of any postprocessing option to reset it to the default value.

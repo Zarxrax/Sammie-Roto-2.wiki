@@ -115,13 +115,6 @@ The first tab in the Settings dialog is the performance settings, and the second
 
 First, you can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower.
 
-Next, you can set the maximum internal resolution used by the MatAnyone matting model. This basically downscales your video before feeding it into MatAnyone, which can make it run faster and use less VRAM. Here are the approximate VRAM requirements at different resolutions:
-* 480p: 3GB
-* 720p: 4GB
-* 1080: 8GB
-* 1440p: 12GB
-* 2160p: unknown, probably 24GB
-
 There is a checkbox to force the models to run on CPU. You should never check this unless there is some problem preventing Sammie-Roto from functioning with your GPU.
 
 The Video Frame Extraction setting lets you choose if the application should extract video frames to the JPEG or PNG format when loading a video. JPEG is faster but introduces a small reduction in quality (the JPEGs are saved at 95% quality). PNG does not introduce any compression artifacts, but can be a little bit slower. The difference in speed is fairly minor, and probably wouldn't be noticed unless you are directly comparing them.
@@ -133,3 +126,13 @@ Finally, the Display Update Frequency lets you specify how often the preview ima
 ### Pass input file through command line
 Sammie-Roto allows passing a video file as an argument when starting the application. On windows, you can call "run_sammie.bat videofile.mp4". On Linux you would use "run_sammie.command videofile.mp4" instead. I don't believe this works on Mac, but I'm not sure.
 
+### Matting Quality
+The matting tab has a dropdown where you can set the maximum internal resolution used by the MatAnyone matting model. This basically downscales your video before feeding it into MatAnyone, which can make it run faster and use less VRAM. Here are the approximate VRAM requirements at different resolutions:
+* 480p: 3GB
+* 720p: 4GB
+* 1080: 8GB
+* 1440p: 12GB
+* 2160p: unknown, probably 24GB
+
+### MiniMax-Remover Quality
+On the object removal tab, in the MiniMax-Remover mode, there is a dropdown to select the maximum resolution that the object removal is processed at. Higher resolutions will greatly increase both the VRAM required as well as the processing time. The length of the video also increases the resources required. Object removal works best for very short videos. The lowest quality of 360p can run in 6GB of VRAM on a short clip of 80 frames or less. 

@@ -38,6 +38,7 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 ## Basic Usage
 Go to the File menu and select Load Video, then you can load a short video clip. Some sample videos that you can try out are in the "examples" folder. You are expected to trim the clip down to a single scene before loading it into Sammie-Roto. The entire video clip will be converted to a series of images, so attempting to load long videos will take a long time and use up a lot of disk space.
 
+### Segmentation
 Once a video is loaded, you should be in the Segmentation-Edit view, and the segmentation tab should be selected in the right panel. You can left-click on the image to add points indicating areas that you want to be masked. You can right-click to indicate areas that should not be included in the mask. It is recommended to use as few points as possible.
 
 If there are multiple objects in the video that you want to select, you can use change the object id selection at the top of the segmentation tab to label each object individually. You can also write a name for each object which may be helpful for keeping track of the different objects when exporting.
@@ -48,8 +49,10 @@ If you are working with animation, which typically only changes on every 2 or 3 
 
 The run tracking and deduplicate masks buttons will display a green checkmark when they have been run and everything is up to date. If you perform any actions to invalidate the data, the green checkmarks will disappear.
 
+### Matting
 If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to use segmentation to select an object on at least 1 frame to get it started.  If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, it will multiply the processing time.
 
+### Object Removal
 The Object Removal tab will give you access to two different object removal methods. The primary method is MiniMax-Remover, which is a video diffusion model which will attempt to remove any objects that are inside segmentation masks (which you tracked on the segmentation tab). An alternative method uses some algorithms from the OpenCV library, which may only give acceptable results for small objects against a fairly solid background. Object removal does not currently work on a per-object basis, it will simply attempt to remove all objects.
 
 ## Saving Projects

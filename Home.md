@@ -17,7 +17,8 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * Everything is self-contained in the Sammie-Roto folder. If you want to remove the application, simply delete this folder. You can also move the folder.
 
 ## Installation (Linux or Mac)
-* Ensure [Python](https://www.python.org/) is installed (version 3.10 or higher)
+* MacOS users: Make sure Homebrew is installed.
+* Ensure [Python](https://www.python.org/) is installed (version 3.10 or higher, 3.12 recommended)
 * Download latest version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
 * Extract the zip archive to a location that is convenient to access.
 * Open a terminal and navigate to the Sammie-Roto folder that you just extracted from the zip.
@@ -26,13 +27,15 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * Linux users: bash run_sammie.command or execute the file however you prefer.
 
 ## Interface Overview
-![sammie_screenshot](https://github.com/user-attachments/assets/dfd86bec-f128-47e6-b2e4-dfc9b340236a)
+![sammie_screenshot](https://github.com/user-attachments/assets/bc2c99c8-4039-49f1-94ed-65f104a83e8d)
+
 
 * The file menu at the top of the screen gives you access to load and export videos, as well as access to the settings.
 * Below that is the viewport, where you can see a preview of the video. There are several different views that you can access from the "View" dropdown that is just to the bottom right of the viewport. Also below the viewport you will find a seek bar to access different frames of the video, as well as playback controls. Note the left and right keyframe buttons, which allow you to seek to frames where you have added points.
 * The mouse scroll wheel / middle mouse button can be used to zoom and pan around the viewport.
-* At the bottom, you will find the "Segmentation Point List" which keeps track of all points that you add to the video. You can select and delete individual points here. Selected points will be highlighted in the preview image. Just to the right of that you will find the console, which provides status information.
-* Finally, you will find a sidebar on the right side of the screen with tabs for Segmentation, Matting, and Object Removal. The segmentation tab is the primary tab where you can add points to the video to create masks, and track the masks across the video.
+* At the bottom-left, you will find the "Segmentation Point List" which keeps track of all points that you add to the video. You can select and delete individual points here. Selected points will be highlighted in the preview image. 
+* To the right of the point list, you will find the console, which provides status information.
+* Finally, you will find a sidebar on the right side of the screen with tabs for Segmentation, Matting, and Object Removal. The segmentation tab is the primary tab where you can add points to the video to create masks.
 * You can press F1 within the application to launch this help page. Ctrl+F1 will display a list of all the keyboard shortcuts.
 
 ## Basic Usage
@@ -66,9 +69,9 @@ When you exit the application, Sammie-Roto will automatically save your session 
 | --- | --- | --- |
 | ![sammie-segmentation-edit](https://github.com/user-attachments/assets/8c2bdb58-5898-45b2-9882-989f87b0c705) | Segmentation-Edit | This view is used for adding points to the image for segmentation. It gives additional options to show an outline or color overlay over the selected object. |
 | ![sammie-segmentation-matte](https://github.com/user-attachments/assets/93791e67-fadd-4ead-9a07-f9a572065468) | Segmentation-Matte | This view shows a black and white matte of the selected objects. There is an option to anti-alias the edges to make them smooth. |
-| ![sammie-segmentation-green](https://github.com/user-attachments/assets/f42a3fc1-bf23-4f44-bff0-8ce79a03a25b) | Segmentation-Greenscreen | This view composites your selected objects over a green background. This view also provides the option to anti-alias the edges. |
+| ![sammie-segmentation-bgcolor](https://github.com/user-attachments/assets/f42a3fc1-bf23-4f44-bff0-8ce79a03a25b) | Segmentation-BGcolor | This view composites your selected objects over a colored background. This view also provides the option to anti-alias the edges. |
 | ![sammie-matting-matte](https://github.com/user-attachments/assets/213f26eb-7bae-4989-8f8c-58c9dd939d98) | Matting-Matte | This view displays a black and white matte of the matted objects. This requires having run matting from the matting tab. |
-| ![sammie-matting-green](https://github.com/user-attachments/assets/dec761f4-3f22-418c-a4a4-775290494a79) | Matting-Greenscreen | This view composites the matted objects over a green background. This requires having run matting from the matting tab. |
+| ![sammie-matting-bgcolor](https://github.com/user-attachments/assets/dec761f4-3f22-418c-a4a4-775290494a79) | Matting-BGcolor | This view composites the matted objects over a colored background. This requires having run matting from the matting tab. |
 | ![objectremoval](https://github.com/user-attachments/assets/69f7812d-a42e-4d70-a615-e9350f195591) | ObjectRemoval | After running object removal, this shows the view with the objects removed.
 
 
@@ -103,6 +106,8 @@ The Export Video dialog offers many features to help you export the type of cont
     | {object_id} | Inserts the object id number. |
     | {object_name} | Inserts the object name. Will default to "object_id" if a name is not specified for the object. |
     | {datetime} | Inserts a timestamp. |
+    | {date} | Just the date part of the timestamp. |
+    | {time} | Just the time part of the timestamp. |
 
 * Below the filename field, you will see a preview of what the filename will look like.
 * The codec selection lets you choose the file format to export to. Prores and FFV1 are video formats that support all output types. X264 and X265 are widely compatible with most software, but they do not support output types that require an alpha channel. Finally, the EXR option will export an EXR *image sequence*. EXR outputs each object as a different layer in the file.
@@ -112,9 +117,12 @@ The Export Video dialog offers many features to help you export the type of cont
 * The Save Settings button in the bottom left will save your current export settings so they can be reused next time.
 
 
-## Settings and Performance Optimization
+## Settings
 You can access the Settings dialog through File>Settings.
-The first tab in the Settings dialog is the performance settings, and the second tab is where you can change some defaults. The default settings should be self-explanatory, so we will focus on the performance settings.
+The first tab in the Settings dialog is the General settings, and the second tab is where you can change some defaults. We will focus on the first tab here, since the second tab should be fairly self-explanatory.
+
+![sammie_settings](https://github.com/user-attachments/assets/030244f1-d223-4395-bd4b-99956c71d9e5)
+
 
 First, you can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower.
 
@@ -122,7 +130,9 @@ There is a checkbox to force the models to run on CPU. You should never check th
 
 The Video Frame Extraction setting lets you choose if the application should extract video frames to the JPEG or PNG format when loading a video. JPEG is faster but introduces a small reduction in quality (the JPEGs are saved at 95% quality). PNG does not introduce any compression artifacts, but can be a little bit slower. The difference in speed is fairly minor, and probably wouldn't be noticed unless you are directly comparing them.
 
-Finally, the Display Update Frequency lets you specify how often the preview image updates when you are tracking or running matting. The default setting is to display an update every 5 frames, but you can reduce this to have it display every frame if you like. The performance penalty of displaying frames can vary depending on what view you currently have selected, but its usually not too significant unless you are using a greenscreen view or have the antialiasing option enabled for the view.
+The Display Update Frequency lets you specify how often the preview image updates when you are tracking or running matting. The default setting is to display an update every 5 frames, but you can reduce this to have it display every frame if you like. The performance penalty of displaying frames can vary depending on what view you currently have selected, but its usually not too significant unless you are using a greenscreen view or have the antialiasing option enabled for the view.
+
+Finally, the Deduplication threshold is used when using the deduplicate masks function on the segmentation page. The default value of 0.8 seems to work well for most animated content, but if you need the effect to be stronger you can lower this value to 0.7 or 0.6.
 
 ## Advanced Features and Information
 

@@ -151,3 +151,7 @@ The matting tab has a dropdown where you can set the maximum internal resolution
 On the object removal tab, in the MiniMax-Remover mode, there is a dropdown to select the maximum resolution that the object removal is processed at. Higher resolutions will greatly increase both the VRAM required as well as the processing time. The length of the video also increases the resources required. Object removal works best for very short videos. The lowest quality of 360p can run in 6GB of VRAM on a short clip of 80 frames or less. 
 
 The VAE tiling checkbox can also help reduce vram usage specifically during the VAE decoding step at the end. If you get through all of the transformer steps and then it fails with an out of memory error, try enabling this. Don't enable it if you don't have to, because it will slow things down quite a bit. From my testing, this only seems to be beneficial in limited scenarios, primarily on very short clips.
+
+### Ridiculously slow performance on Nvidia GPU
+In the Nvidia control panel, there is a setting for CUDA applications to fallback to system memory when you run out of VRAM. On some systems this setting may be enabled by default. You should set this to "prefer no sysmem fallback" in order to disable this feature. It is generally preferable to simply receive an out of memory error instead of letting it fallback to system memory, because running from system memory is MASSIVELY slower than running on your GPU.
+![nvidia_control_panel](https://github.com/user-attachments/assets/4ee89d2b-bd3d-417c-a524-38ba512f7642)

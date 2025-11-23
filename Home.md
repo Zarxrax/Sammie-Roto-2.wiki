@@ -3,6 +3,8 @@
 ## Overview
 Sammie-Roto 2 is a free and open source application which allows you to load videos or images, and then use AI models to mask and track objects within the scene. It can currently do segmentation (create binary masks where every pixel is either masked or not masked) using [Segment Anything Model 2](https://github.com/facebookresearch/sam2). It can also do matting (create soft masks with areas of partial transparency) using the [MatAnyone](https://github.com/pq-yang/MatAnyone) model. Finally, it can do object removal using [MiniMax-Remover](https://github.com/zibojia/MiniMax-Remover). There are also several options for cleaning up masked areas and edges, and a full-featured export dialog.
 
+[![Quick Start Video](https://img.youtube.com/vi/m0iZpxsZJcE/0.jpg)](https://www.youtube.com/watch?v=m0iZpxsZJcE)
+
 ## System Requirements
 The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow, but this may be acceptable for you.
 * An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM may be necessary to run the matting model at high resolutions or to use object removal.
@@ -148,9 +150,9 @@ The matting tab has a dropdown where you can set the maximum internal resolution
 * 2160p: unknown, probably 24GB
 
 ### MiniMax-Remover Quality
-On the object removal tab, in the MiniMax-Remover mode, there is a dropdown to select the maximum resolution that the object removal is processed at. Higher resolutions will greatly increase both the VRAM required as well as the processing time. The length of the video also increases the resources required. Object removal works best for very short videos. The lowest quality of 360p can run in 6GB of VRAM on a short clip of 80 frames or less. 
+On the object removal tab, in the MiniMax-Remover mode, there is a dropdown to select the maximum resolution that the object removal is processed at. Higher resolutions will greatly increase both the VRAM required as well as the processing time. The length of the video also increases the resources required. Object removal works best for very short videos. The lowest quality of 352p can run in 6GB of VRAM on a short clip of 80 frames or less. 
 
-The VAE tiling checkbox can also help reduce vram usage specifically during the VAE decoding step at the end. If you get through all of the transformer steps and then it fails with an out of memory error, try enabling this. Don't enable it if you don't have to, because it will slow things down quite a bit. From my testing, this only seems to be beneficial in limited scenarios, primarily on very short clips.
+The VAE tiling checkbox can also help reduce vram usage specifically during the VAE encoding/decoding steps. If you get through all of the transformer steps and then it fails with an out of memory error during VAE decoding, try enabling this. Don't enable it if you don't have to, because it will slow things down quite a bit.
 
 ### Ridiculously slow performance on Nvidia GPU
 In the Nvidia control panel, there is a setting for CUDA applications to fallback to system memory when you run out of VRAM. On some systems this setting may be enabled by default. You should set this to "prefer no sysmem fallback" in order to disable this feature. It is generally preferable to simply receive an out of memory error instead of letting it fallback to system memory, because running from system memory is MASSIVELY slower than running on your GPU.

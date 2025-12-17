@@ -48,17 +48,20 @@ Once a video is loaded, you should be in the Segmentation-Edit view, and the seg
 
 If there are multiple objects in the video that you want to select, you can use change the object id selection at the top of the segmentation tab to label each object individually. You can also write a name for each object which may be helpful for keeping track of the different objects when exporting.
 
-The "track objects" button in the right panel will propagate your masks across all frames of the video, automatically tracking the objects that you selected. If the tracking goes off-course, you can go back and add masks on other frames of the video to help it stay on track. Note that adding or removing points on the video will delete any tracking data, requiring you to run tracking again.
+The "track objects" button in the right panel will propagate your masks across all frames of the video, automatically tracking the objects that you selected. If the tracking goes off-course, you can go back and add masks on other frames of the video to help it stay on track, and run tracking again.
 
-If you are working with animation, which typically only changes on every 2 or 3 frames, you can click the "Deduplicate masks" button after tracking has completed. This will combine similar masks, reducing chatter and making the masks much more stable between frames. If you modify points or run tracking again, you also need to run deduplicate masks again.
+If you are working with animation, which typically only changes on every 2 or 3 frames, you can click the "Deduplicate masks" button after tracking has completed. This will make the masks much more stable on frames where image doesn't change.
 
-The run tracking and deduplicate masks buttons will display a green checkmark when they have been run and everything is up to date. If you perform any actions to invalidate the data, the green checkmarks will disappear.
+The run tracking and deduplicate masks buttons will display a green checkmark when they have been run across the entire video and everything is up to date. If you perform any actions to invalidate the data, such as by adding or deleting points, the green checkmarks will disappear.
 
 ### Matting
-If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to use segmentation to select an object on at least 1 frame to get it started.  If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, it will multiply the processing time.
+If you switch to the Matting tab on the right side, you can run the MatAnyone model to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. MatAnyone does its own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to first use the segmentation tab to select an object on at least 1 frame to get it started. If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, they will be processed in sequence, multiplying the processing time.
 
 ### Object Removal
 The Object Removal tab will give you access to two different object removal methods. The primary method is MiniMax-Remover, which is a video diffusion model which will attempt to remove any objects that are inside segmentation masks (which you tracked on the segmentation tab). An alternative method uses some algorithms from the OpenCV library, which may only give acceptable results for small objects against a fairly solid background. Object removal does not currently work on a per-object basis, it will simply attempt to remove all objects.
+
+### In/Out Points
+Starting from version 2.1, Sammie-Roto let's you add in and out points to specify a specific range of frames to process, rather than processing the entire video. This can be useful if you simply don't need to process a part of the video, or they can be used to reprocess a small section rather than running tracking or matting across the entire video again. Both points are inclusive. The points can be added using the left and right brackets ([, ]) on the keyboard, and they can be removed with the shortcut "Ctrl+Shift+X".
 
 ## Saving Projects
 When you exit the application, Sammie-Roto will automatically save your session and reload it the next time you launch the application. If you want to save a project long-term, there are two different options available in the File menu. 
@@ -107,6 +110,8 @@ The Export Video dialog offers many features to help you export the type of cont
     | {codec} | Inserts the selected codec. |
     | {object_id} | Inserts the object id number. |
     | {object_name} | Inserts the object name. Will default to "object_id" if a name is not specified for the object. |
+    | {in_point} | Inserts the frame number of the in point, or "0" if an in point is not specified. |
+    | {out_point} | Inserts the frame number of the out point, or the last frame number if an out point is not specified. |
     | {datetime} | Inserts a timestamp. |
     | {date} | Just the date part of the timestamp. |
     | {time} | Just the time part of the timestamp. |
@@ -126,7 +131,7 @@ The first tab in the Settings dialog is the General settings, and the second tab
 ![sammie_settings](https://github.com/user-attachments/assets/030244f1-d223-4395-bd4b-99956c71d9e5)
 
 
-First, you can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower.
+First, you can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower. The Efficient model uses a faster but noticeably lower quality model, which may be of use to users without hardware acceleration. 
 
 There is a checkbox to force the models to run on CPU. You should never check this unless there is some problem preventing Sammie-Roto from functioning with your GPU.
 

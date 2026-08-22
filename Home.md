@@ -4,32 +4,31 @@
 Sammie-Roto 2 is a free and open source application which allows you to load videos or images, and then use AI models to mask and track objects within the scene. It can currently do segmentation (create binary masks where every pixel is either masked or not masked) using [Segment Anything Model 2](https://github.com/facebookresearch/sam2). It can also do matting (create soft masks with areas of partial transparency) using the [MatAnyone](https://github.com/pq-yang/MatAnyone) [MatAnyone2](https://github.com/pq-yang/MatAnyone2) or [VideoMaMa](https://github.com/cvlab-kaist/VideoMaMa) models. Finally, it can do object removal using [MiniMax-Remover](https://github.com/zibojia/MiniMax-Remover). There are also several options for cleaning up masked areas and edges, and a full-featured export dialog.
 
 [![Quick Start Video](https://img.youtube.com/vi/m0iZpxsZJcE/0.jpg)](https://www.youtube.com/watch?v=m0iZpxsZJcE)
+
 (This video does not cover features added after version 2.0)
 
 ## System Requirements
-The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow, but this may be acceptable for you.
-* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM may be necessary to run the matting models at high resolutions or to use object removal.
+The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow.
+* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM is necessary to run the matting models at high resolutions or to use object removal.
 * AMD Radeon GPUs can currently only be used on Linux. Windows support for these GPUs will come whenever the Pytorch library can support ROCm for Windows. AMD has been promising this support for years, but it seems like it might actually be coming soon now.
-* Apple Silicone should be able to run it alright.
-* Around 22GB of disk space is needed if all models are downloaded. 
+* Apple Silicone should work.
+* Intel Arc GPUs should work.
+* 20GB+ of disk space is recommended. 
 
 ## Installation (Windows)
 * Download latest version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
-* Extract the zip archive to a location that is convenient to access.
-* Double-click 'install_dependencies.bat' and follow the prompt. Several gigabytes of dependencies will be downloaded.
-* Double-click 'run_sammie.bat' to launch the software.
-* On first launch, there may be a delay as some additional files get downloaded. Model files will be downloaded on-demand when you try to use them for the first time.
-* Everything is self-contained in the Sammie-Roto folder. If you want to remove the application, simply delete this folder. You can also move the folder.
+* Extract the zip archive to any location that doesn't restrict write permissions (don't put it in Program Files)
+* Run 'install.bat' and follow the prompt.
+* Run 'run_sammie.bat' to launch the software (or double click the desktop shortcut).
+* Everything is self-contained in the Sammie-Roto folder. If you want to remove the application, simply delete this folder.
 
 ## Installation (Linux or Mac)
-* MacOS users: Make sure Homebrew is installed.
-* Ensure [Python](https://www.python.org/) is installed (3.10 is the minimum supported version, 3.12 is the newest supported version)
 * Download latest version of Sammie-Roto from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
 * Extract the zip archive to a location that is convenient to access.
 * Open a terminal and navigate to the Sammie-Roto folder that you just extracted from the zip.
-* Execute the following command: bash install_dependencies.sh then follow the prompt. Several gigabytes of dependencies will be downloaded.
-* MacOS users: double-click "run_sammie.command" to launch the program. 
-* Linux users: bash run_sammie.command or execute the file however you prefer.
+* Execute the following commandand follow the prompt: `bash install_dependencies.sh`
+* MacOS users: Execute `bash run_sammie.sh` in the terminal or use the desktop icon.
+* Linux users: Execute `bash run_sammie.sh` in the terminal or find Sammie-Roto in the applications menu.
 
 ## Interface Overview
 ![sammie_screenshot](https://github.com/user-attachments/assets/bc2c99c8-4039-49f1-94ed-65f104a83e8d)

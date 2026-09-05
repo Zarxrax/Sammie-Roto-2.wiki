@@ -10,7 +10,7 @@ Sammie-Roto 2 is a free and open source application which allows you to load vid
 ## System Requirements
 The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow.
 * An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM is necessary to run the matting models at high resolutions or to use object removal.
-* AMD Radeon GPUs can currently only be used on Linux. Windows support for these GPUs will come whenever the Pytorch library can support ROCm for Windows. AMD has been promising this support for years, but it seems like it might actually be coming soon now.
+* AMD Radeon GPUs are supported on both Windows and Linux as of version 2.4.1.
 * Apple Silicone should work.
 * Intel Arc GPUs should work.
 * 20GB+ of disk space is recommended. 
@@ -26,7 +26,7 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * Download latest version of Sammie-Roto from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
 * Extract the zip archive to a location that is convenient to access.
 * Open a terminal and navigate to the Sammie-Roto folder that you just extracted from the zip.
-* Execute the following commandand follow the prompt: `bash install_dependencies.sh`
+* Execute the following commandand follow the prompt: `bash install.sh`
 * MacOS users: Execute `bash run_sammie.sh` in the terminal or use the desktop icon.
 * Linux users: Execute `bash run_sammie.sh` in the terminal or find Sammie-Roto in the applications menu.
 

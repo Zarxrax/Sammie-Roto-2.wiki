@@ -9,9 +9,9 @@ Sammie-Roto 2 is a free and open source application which allows you to load vid
 
 ## System Requirements
 The models that Sammie-Roto uses are designed to run on a GPU. While they can run on CPU, it will be very slow.
-* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM is necessary to run the matting models at high resolutions or to use object removal.
-* AMD Radeon GPUs are supported on both Windows and Linux as of version 2.4.1.
-* Apple Silicone should work.
+* An NVIDIA RTX GPU is recommended. 4GB of VRAM is sufficient to run the segmentation models. More VRAM is necessary to run the other models. (VRAM benchmarks available at the bottom of this page)
+* Limited support for certain AMD Radeon GPUs on both Windows and Linux.
+* Apple Silicone works.
 * Intel Arc GPUs should work.
 * 20GB+ of disk space is recommended. 
 
@@ -22,13 +22,19 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * Run 'run_sammie.bat' to launch the software (or double click the desktop shortcut).
 * Everything is self-contained in the Sammie-Roto folder. If you want to remove the application, simply delete this folder.
 
-## Installation (Linux or Mac)
-* Download latest version of Sammie-Roto from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
-* Extract the zip archive to a location that is convenient to access.
+## Installation (Mac)
+* Download latest version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
+* Unzip Sammie-Roto-2 into a folder in your home directory, e.g. ~/Sammie-Roto-2 (avoid Desktop, Documents and Downloads).
 * Open a terminal and navigate to the Sammie-Roto folder that you just extracted from the zip.
-* Execute the following commandand follow the prompt: `bash install.sh`
-* MacOS users: Execute `bash run_sammie.sh` in the terminal or use the desktop icon.
-* Linux users: Execute `bash run_sammie.sh` in the terminal or find Sammie-Roto in the applications menu.
+* Execute the following command in the terminal: bash install.sh then follow the prompt.
+* When it finishes, launch from the Sammie-Roto-2 icon on your Desktop, from Spotlight, or with bash run_sammie.sh.
+
+## Installation (Linux)
+* Download latest version from [releases](https://github.com/Zarxrax/Sammie-Roto-2/releases)
+* Extract the zip archive.
+* Open a terminal and navigate to the Sammie-Roto folder that you just extracted from the zip.
+* Execute the following command in the terminal: bash install.sh then follow the prompt.
+* To launch the program, execute bash run_sammie.sh in the terminal or find the shortcut in the applications menu.
 
 ## Interface Overview
 ![sammie_screenshot](https://github.com/user-attachments/assets/bc2c99c8-4039-49f1-94ed-65f104a83e8d)
@@ -43,9 +49,9 @@ The models that Sammie-Roto uses are designed to run on a GPU. While they can ru
 * You can press F1 within the application to launch this help page. Ctrl+F1 will display a list of all the keyboard shortcuts.
 
 ## Basic Usage
-Go to the File menu and select Load Video, then you can load a short video clip. Some sample videos that you can try out are in the "examples" folder. You are expected to trim the clip down to a single scene before loading it into Sammie-Roto. The entire video clip will be converted to a series of images, so attempting to load long videos will take a long time and use up a lot of disk space.
+Go to the File menu and select Load Video, then you can load a short video clip. Some sample videos that you can try out are in the "examples" folder. You are expected to trim the clip down to a single scene before loading it into Sammie-Roto. The entire video clip will be converted to a series of images, so attempting to load long videos will take a long time and use up a lot of disk space. You normally want to start off by creating a mask in the segmentation page, then you can create a more refined mask in the matting page.
 
-### Segmentation
+## Segmentation
 Once a video is loaded, you should be in the Segmentation-Edit view, and the segmentation tab should be selected in the right panel. You can left-click on the image to add points indicating areas that you want to be masked. You can right-click to indicate areas that should not be included in the mask. It is recommended to use as few points as possible. Hold down the shift key while moving your mouse across the image to get a preview of what will happen if you add a point right there.
 
 If there are multiple objects in the video that you want to select, you can use change the object id selection at the top of the segmentation tab to label each object individually. You can also write a name for each object which may be helpful for keeping track of the different objects when exporting.
@@ -56,21 +62,33 @@ If you are working with animation, which typically only changes on every 2 or 3 
 
 The run tracking and deduplicate masks buttons will display a green checkmark when they have been run across the entire video and everything is up to date. If you perform any actions to invalidate the data, such as by adding or deleting points, the green checkmarks will disappear.
 
-You can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower. The Efficient model uses a faster but noticeably lower quality model, which may be of use to users without hardware acceleration. The efficient model can also be sufficient if you just need to pass the result over to a matting model.
+You can select which SAM segmentation model you would like to use. The Base (standard) model is typically sufficient. If you want the absolute best quality segmentation, you can select the Large model, which can offer a slight quality improvement at the cost of running about 50% slower. The Efficient model uses a faster but noticeably lower quality model, which may be of use to users without hardware acceleration. The efficient model can also be sufficient if you just need to pass the result over to a matting model. A custom anime model is also available which may work better for anime content. It has the same speed as the Base model.
 
-### Matting
+## Matting
 If you switch to the Matting tab on the right side, you can select from various matting models to create soft masks around objects. This works great for things like humans or animals where hair or fur creates areas of partial transparency. It can also help to get into the sharp edges present in anime images. 
 
-## MatAnyone & MatAnyone2 
+### MatAnyone & MatAnyone2 
 These models do their own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to first use the segmentation tab to select an object on at least 1 frame to get it started. If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, they will be processed in sequence, multiplying the processing time. The MatAnyone2 model is simply an updated version of MatAnyone that was trained on a more diverse dataset.
 
-## VideoMaMa
+### VideoMaMa
 VideoMaMa is a much heavier model than MatAnyone, and usually gives better results. It takes a lot longer to process, and has higher VRAM requirements. I recommend at least 8GB of VRAM, but 12 or 16 is preferred.
 
-### Object Removal
-The Object Removal tab will give you access to two different object removal methods. The primary method is MiniMax-Remover, which is a video diffusion model which will attempt to remove any objects that are inside segmentation masks (which you tracked on the segmentation tab). An alternative method uses some algorithms from the OpenCV library, which may only give acceptable results for small objects against a fairly solid background. Object removal does not currently work on a per-object basis, it will simply attempt to remove all objects.
+## Object Removal
+The Object Removal tab will give you access to two different object removal methods, which will attempt to remove whatever is inside your mask, filling in the background behind it. Object removal does not currently work on a per-object basis, it will simply attempt to remove all objects.
 
-### In/Out Points
+### Minimax-Remover
+MiniMax-Remover is the recommended method for object removal if your clip is only a few seconds long. It uses a video diffusion model which will attempt to remove any objects that are inside segmentation masks (which you tracked on the segmentation tab). It can be very slow at higher resolutions, and the VRAM consumed increases with the length of your clip.
+
+There is a dropdown to select the maximum resolution that the object removal is processed at. Higher resolutions will greatly increase both the VRAM required as well as the processing time. The lowest quality of 352p can run in 6GB of VRAM on a short clip of 80 frames or less, but the reduction in resolution can be quite noticeable.
+
+The VAE tiling checkbox can help reduce vram usage specifically during the VAE encoding/decoding steps. If you get through all of the transformer steps and then it fails with an out of memory error during VAE decoding, try enabling this. Don't enable it if you don't have to, because it will slow things down quite a bit.
+
+The Steps setting controls how many steps the diffusion process will use. The default of 6 is recommended. Increasing it will make it slower, but may not show any improvement in quality. Reducing it will make it faster, with a real reduction in quality.
+
+### ProPainterX
+An alternative method called ProPainterX is faster and can process longer videos, but usually looks worse. ProPainterX typically performs best on scenes that are in motion, because it attempts to copy the background from surrounding frames to fill in the area. At the highest resolutions it can require more VRAM than Minimax-Remover.
+
+## In/Out Points
 Sammie-Roto lets you add In and Out points to specify a specific range of frames to process, rather than processing the entire video. This can be useful if you simply don't need to process a part of the video, or they can be used to reprocess a small section rather than running tracking or matting across the entire video again. Both points are inclusive. The points can be added using the left and right brackets ([, ]) on the keyboard, and they can be removed with the shortcut "Ctrl+Shift+X".
 
 ## Saving Projects
@@ -92,6 +110,7 @@ When you exit the application, Sammie-Roto will automatically save your session 
 
 ## Postprocessing Options
 The postprocessing options allow you to tweak the masks created by the segmentation or matting models. You can double-click the label of any postprocessing option to reset it to the default value.
+
 ### Segmentation Postprocessing Options
 * Remove Holes: The segmentation model may sometimes leave small holes in parts of the mask. This setting can fill in those holes. Larger values fill larger holes. 
 * Remove Dots: The segmentation model may also sometimes add small dots outside of the main area of your selected object. This setting will remove those spots. Larger values will remove larger areas.
@@ -155,19 +174,31 @@ Finally, the Deduplication threshold is used when using the deduplicate masks fu
 ### Pass input file through command line
 Sammie-Roto allows passing a video file as an argument when starting the application. On windows, you can call "run_sammie.bat videofile.mp4". On Linux you would use "run_sammie.command videofile.mp4" instead. I don't believe this works on Mac, but I'm not sure.
 
-### Matting Quality
-The matting tab has a dropdown where you can set the maximum internal resolution used by the MatAnyone matting model. This basically downscales your video before feeding it into MatAnyone, which can make it run faster and use less VRAM. Here are the approximate VRAM requirements at different resolutions:
-* 480p: 3GB
-* 720p: 4GB
-* 1080: 8GB
-* 1440p: 12GB
-* 2160p: unknown, probably 24GB
-
-### MiniMax-Remover Quality
-On the object removal tab, in the MiniMax-Remover mode, there is a dropdown to select the maximum resolution that the object removal is processed at. Higher resolutions will greatly increase both the VRAM required as well as the processing time. The length of the video also increases the resources required. Object removal works best for very short videos. The lowest quality of 352p can run in 6GB of VRAM on a short clip of 80 frames or less. 
-
-The VAE tiling checkbox can also help reduce vram usage specifically during the VAE encoding/decoding steps. If you get through all of the transformer steps and then it fails with an out of memory error during VAE decoding, try enabling this. Don't enable it if you don't have to, because it will slow things down quite a bit.
-
 ### Ridiculously slow performance on Nvidia GPU
-In the Nvidia control panel, there is a setting for CUDA applications to fallback to system memory when you run out of VRAM. On some systems this setting may be enabled by default. You should set this to "prefer no sysmem fallback" in order to disable this feature. It is generally preferable to simply receive an out of memory error instead of letting it fallback to system memory, because running from system memory is MASSIVELY slower than running on your GPU.
-![nvidia_control_panel](https://github.com/user-attachments/assets/4ee89d2b-bd3d-417c-a524-38ba512f7642)
+In the Nvidia app, there is a setting for CUDA applications to fallback to system memory when you run out of VRAM. On some systems this setting may be enabled by default. You should set this to "prefer no fallback" in order to disable this feature. It is generally preferable to simply receive an out of memory error instead of letting it fallback to system memory, because running from system memory could potentially just freeze the application for hours and require it to be force-quit.
+![nvidia_control_panel](https://github.com/user-attachments/assets/e2a4d6de-24e6-468f-87df-4ea3ec939c30)
+
+### VRAM Requirements
+The matting and object removal models have a dropdown where you can set the maximum internal resolution used. This basically downscales your video before feeding it into model, which can make it run faster and use less VRAM. 
+
+Here are the approximate VRAM requirements for each model at different resolutions, measured on an NVIDIA RTX 5060ti with 16GB of VRAM (Video length 80 frames):
+
+| Model           | Resolution | VRAM Required |
+| --------------- | ---------- | ------------- |
+| MatAnyone       | 480        | 3GB           |
+| MatAnyone       | 720        | 4GB           |
+| MatAnyone       | 1080       | 8GB           |
+| MatAnyone       | 1440       | 12GB          |
+| VideoMaMa       | 352        | 6GB           |
+| VideoMaMa       | 480        | 8GB           |
+| VideoMaMa       | 576        | 8GB           |
+| VideoMaMa       | 720        | 12GB          |
+| VideoMaMa       | 1080       | 16GB          |
+| Minimax-Remover | 352        | 6GB           |
+| Minimax-Remover | 480        | 8GB           |
+| Minimax-Remover | 720        | 12GB          |
+| Minimax-Remover | 1080       | (over 16GB)   |
+| ProPainterX     | 352        | 6GB           |
+| ProPainterX     | 480        | 8GB           |
+| ProPainterX     | 720        | 16GB          |
+| ProPainterX     | 1080       | (over 16GB)   |

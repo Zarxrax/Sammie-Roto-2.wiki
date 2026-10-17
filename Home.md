@@ -71,7 +71,7 @@ If you switch to the Matting tab on the right side, you can select from various 
 These models do their own object tracking, separate from the tracking that is performed in the segmentation tab. It just requires you to first use the segmentation tab to select an object on at least 1 frame to get it started. If you add points to multiple frames, then MatAnyone will reset its tracking from that frame forward, which can help correct issues with the tracking, but may also disturb the temporal consistency of the mask. MatAnyone is designed to only handle a single object at a time, so if you have multiple objects, they will be processed in sequence, multiplying the processing time. The MatAnyone2 model is simply an updated version of MatAnyone that was trained on a more diverse dataset.
 
 ### VideoMaMa
-VideoMaMa is a much heavier model than MatAnyone, and usually gives better results. It takes a lot longer to process, and has higher VRAM requirements. I recommend at least 8GB of VRAM, but 12 or 16 is preferred.
+VideoMaMa is a much heavier model than MatAnyone, and usually gives better results. It takes a lot longer to process, and has higher VRAM requirements. I recommend at least 8GB of VRAM, but 12 or 16 is preferred. Unlike MatAnyone, this model doesn't do its own tracking, and instead relies on the tracking that was performed on the segmentation page. If you have multiple overlapping objects, it is recommended to increase the "grow" value back on the segmentation page's postprocessing settings (NOT the matting page postprocessing settings) as this will ensure that the masks that are fed into VideoMaMa cover the objects in their entirety.
 
 ## Object Removal
 The Object Removal tab will give you access to two different object removal methods, which will attempt to remove whatever is inside your mask, filling in the background behind it. Object removal does not currently work on a per-object basis, it will simply attempt to remove all objects.
@@ -172,7 +172,10 @@ Finally, the Deduplication threshold is used when using the deduplicate masks fu
 ## Advanced Features and Information
 
 ### Pass input file through command line
-Sammie-Roto allows passing a video file as an argument when starting the application. On windows, you can call "run_sammie.bat videofile.mp4". On Linux you would use "run_sammie.command videofile.mp4" instead. I don't believe this works on Mac, but I'm not sure.
+Sammie-Roto allows passing a video file as an argument when starting the application. On windows, you can call "run_sammie.bat videofile.mp4". On Linux or Mac you would use "run_sammie.sh videofile.mp4" instead.
+
+### Dev Branch
+The development branch sometimes contains features or fixes that have not yet been implemented into the stable build, but things may also be broken or behave unexpectedly. If you would like to test the development build, simply run the installer from the command line with the '--dev' argument.
 
 ### Ridiculously slow performance on Nvidia GPU
 In the Nvidia app, there is a setting for CUDA applications to fallback to system memory when you run out of VRAM. On some systems this setting may be enabled by default. You should set this to "prefer no fallback" in order to disable this feature. It is generally preferable to simply receive an out of memory error instead of letting it fallback to system memory, because running from system memory could potentially just freeze the application for hours and require it to be force-quit.
